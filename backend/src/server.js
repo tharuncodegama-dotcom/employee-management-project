@@ -14,6 +14,9 @@ const PORT = process.env.PORT || 4000;
 app.get("/health", (req, res) => {
     res.status(200).json({
         status: "UP",
+        application: "employee-management-api",
+        version: "1.1.0",
+        deployment: "docker-update-1",
         message: "Employee Management API is running"
     });
 });
