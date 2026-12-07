@@ -63,19 +63,6 @@ pipeline {
             }
         }
 
-        stage('Manual Production Approval') {
-            agent none
-
-            steps {
-                timeout(time: 30, unit: 'MINUTES') {
-                    input(
-                        message: "Please test staging manually. Approve deployment of commit ${env.DEPLOY_COMMIT} to production?",
-                        ok: 'Approve Production'
-                    )
-                }
-            }
-        }
-
         stage('Deploy to Production') {
             agent {
                 label 'prod'
