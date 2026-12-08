@@ -8,7 +8,6 @@ pipeline {
 
     environment {
         APP_DIR = '/home/ubuntu/employee-management-project'
-        REPO_URL = 'https://github.com/tharuncodegama-dotcom/employee-management-project.git'
     }
 
     stages {
@@ -60,6 +59,19 @@ pipeline {
 
                     echo "Staging verification successful!"
                 '''
+            }
+        }
+
+        stage('Manual Production Approval') {
+            agent none
+
+            steps {
+                timeout(time: 30, unit: 'MINUTES') {
+                    input(
+                        message: "Please test staging manually. Approve deployment of commit ${env.DEPLOY_COMMIT} to production?",
+                        ok: 'Approve Production'
+                    )
+                }
             }
         }
 
