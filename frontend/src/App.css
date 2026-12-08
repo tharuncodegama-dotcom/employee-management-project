@@ -21,7 +21,7 @@
 .header h1 {
   font-size: 30px;
   margin: 0 0 8px;
-  color: #172554;
+  color: #134e4a;
 }
 
 .header p {
@@ -30,8 +30,8 @@
 }
 
 .employee-count {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: #ccfbf1;
+  color: #0f766e;
   padding: 15px 22px;
   border-radius: 10px;
 }
@@ -75,7 +75,7 @@
 
 .form-section input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #0d9488;
 }
 
 button {
@@ -87,12 +87,12 @@ button {
 }
 
 .form-section button {
-  background: #2563eb;
+  background: #0d9488;
   color: white;
 }
 
 .form-section button:hover {
-  background: #1d4ed8;
+  background: #0f766e;
 }
 
 .form-section .cancel-btn {
@@ -127,8 +127,8 @@ td {
 }
 
 .edit-btn {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ccfbf1;
+  color: #0f766e;
   margin-right: 7px;
 }
 

@@ -20,7 +20,26 @@ app.get("/health", (req, res) => {
         message: "Employee Management API is running"
     });
 });
+// Readiness check - verifies database connectivity
+app.get("/api/ready", async (req, res) => {
+    try {
+        await pool.query("SELECT 1");
 
+        res.status(200).json({
+            status: "READY",
+            application: "employee-management-api",
+            database: "CONNECTED"
+        });
+    } catch (error) {
+        console.error("Readiness check failed:", error.message);
+
+        res.status(503).json({
+            status: "NOT READY",
+            application: "employee-management-api",
+            database: "DISCONNECTED"
+        });
+    }
+});
 // Get all employees
 app.get("/api/employees", async (req, res) => {
     try {
