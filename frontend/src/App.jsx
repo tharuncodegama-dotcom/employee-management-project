@@ -126,7 +126,7 @@ function App() {
     <div className="app">
       <header className="header">
         <div>
-          <h1>Employee Management System</h1>
+          <h1>Employee Management System pipeline test</h1>
           <p>Manage your organization and employees</p>
         </div>
         <div className="employee-count">
